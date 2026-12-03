@@ -33,7 +33,7 @@ spec:
             - name: AUTH_TRUST_HOST
               value: "true"
             - name: NEXTAUTH_URL
-              value: https://outfits.home.maximemoreillon.com
+              value: https://coathangar.private.maximemoreillon.com
             - name: AUTH_USER_ID_CLAIM
               value: email
           envFrom:
@@ -97,13 +97,14 @@ metadata:
   name: outfit-manager
   annotations:
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/name: Wardrobe manager
+    gethomepage.dev/name: CoatHangar
     gethomepage.dev/icon: mdi-hanger
     gethomepage.dev/group: 1P
 spec:
   hostnames:
-    - outfits.home.maximemoreillon.com
-    - outfits.private.maximemoreillon.com
+    # The only host logins can complete on: NEXTAUTH_URL pins Auth.js to it and its
+    # state/PKCE cookies are host-scoped. Other hostnames redirect here (below).
+    - coathangar.private.maximemoreillon.com
   parentRefs:
     - name: eg
       namespace: envoy-gateway-system
@@ -117,3 +118,24 @@ spec:
         - path:
             type: PathPrefix
             value: /
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: outfit-manager-redirect
+spec:
+  hostnames:
+    - outfits.home.maximemoreillon.com
+    - outfits.private.maximemoreillon.com
+    - coathangar.home.maximemoreillon.com
+  parentRefs:
+    - name: eg
+      namespace: envoy-gateway-system
+      sectionName: private
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: coathangar.private.maximemoreillon.com
+            statusCode: 301

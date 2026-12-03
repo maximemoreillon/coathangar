@@ -22,7 +22,7 @@ export default function Login() {
   return (
     <Card className="max-w-xs mx-auto my-8">
       <CardHeader>
-        <CardTitle>Outfit manager</CardTitle>
+        <CardTitle>CoatHangar</CardTitle>
         <CardDescription>Login</CardDescription>
       </CardHeader>
       <CardContent className="text-center">

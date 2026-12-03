@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Outfit manager",
+  title: "CoatHangar",
   description: "A wardrobe management application",
 };
 

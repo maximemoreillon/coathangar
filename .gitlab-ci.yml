@@ -8,7 +8,7 @@ services:
   - name: docker:24.0.7-dind
 
 variables:
-  APPLICATION_NAME: outfit-manager
+  APPLICATION_NAME: coathangar
   CONTAINER_IMAGE: ${DOCKER_HUB_USERNAME}/${APPLICATION_NAME}
   CONTAINER_IMAGE_TAGGED: ${CONTAINER_IMAGE}:next-${CI_COMMIT_SHORT_SHA}
 
