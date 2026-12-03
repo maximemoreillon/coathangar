@@ -14,7 +14,7 @@ export function Navbar() {
   return (
     <header className="flex justify-between px-6 py-4 border-b items-baseline">
       <div className="flex items-baseline gap-8">
-        <h1 className="text-2xl">Wardrobe manager</h1>
+        <h1 className="text-2xl">CoatHangar</h1>
 
         <nav className="hidden lg:flex gap-4">
           <NavLink href="/garments">Garments</NavLink>
@@ -32,7 +32,7 @@ export function Navbar() {
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Wardrobe manager</SheetTitle>
+            <SheetTitle>CoatHangar</SheetTitle>
             <div className="flex flex-col gap-6 p-4 mt-4">
               <nav className="flex flex-col gap-2 items-center">
                 <NavLink href="/garments">Garments</NavLink>
