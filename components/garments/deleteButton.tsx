@@ -32,7 +32,7 @@ export default function DeleteGarmentButton({ id, action: customAction }: Props)
   }, [state]);
 
   return (
-    <Button onClick={onClick} variant="destructive" disabled={pending}>
+    <Button type="button" onClick={onClick} variant="destructive" disabled={pending}>
       {pending ? (
         <Loader2Icon className="animate-spin" />
       ) : (

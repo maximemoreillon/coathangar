@@ -23,7 +23,7 @@ export default function DeleteOutfitButton(props: Props) {
   }, [state]);
 
   return (
-    <Button onClick={onClick} variant="destructive" disabled={pending}>
+    <Button type="button" onClick={onClick} variant="destructive" disabled={pending}>
       {pending ? <Loader2Icon className="animate-spin" /> : <Trash />}
       Delete
     </Button>
