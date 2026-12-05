@@ -26,7 +26,7 @@ export function OutfitImage(props: Props) {
           <DialogTrigger asChild>
             <img
               className="w-full rounded-xl cursor-zoom-in"
-              src={`/api/outfits/${props.outfit.id}/thumbnail`}
+              src={`/api/outfits/${props.outfit.id}/thumbnail?v=${image}`}
               alt=""
             />
           </DialogTrigger>

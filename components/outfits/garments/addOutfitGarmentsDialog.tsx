@@ -30,14 +30,11 @@ export default function AddGarmentOufits(props: Props) {
   const [data, setData] = useState<Awaited<
     ReturnType<typeof readGarments>
   > | null>(null);
-  const [isLoading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
     readGarments(fetchParams)
       .then(setData)
-      .catch((e) => toast.error(e instanceof Error ? e.message : String(e)))
-      .finally(() => setLoading(false));
+      .catch((e) => toast.error(e instanceof Error ? e.message : String(e)));
   }, [fetchParams]);
 
   async function handleSelect(garment: typeof garmentsTable.$inferSelect) {

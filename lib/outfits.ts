@@ -65,7 +65,8 @@ export async function updateOutfit(
 ) {
   const user_id = await getAuthenticatedUserId();
 
-  const { user_id: _uid, ...updateValues } = values;
+  const updateValues = { ...values };
+  delete updateValues.user_id;
 
   const [outfit] = await db
     .update(outfitsTable)

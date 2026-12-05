@@ -29,6 +29,9 @@ export async function GET(_: Request, { params }: { params: Params }) {
   const stream = await s3Client.getObject(S3_BUCKET, `${entity}/${id}/${filename}`);
 
   return new Response(Readable.toWeb(stream) as ReadableStream, {
-    headers: { "Cache-Control": "private, max-age=86400" },
+    headers: {
+      "Cache-Control": "private, max-age=86400",
+      "X-Content-Type-Options": "nosniff",
+    },
   });
 }

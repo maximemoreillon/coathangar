@@ -43,7 +43,7 @@ export default function GarmentsTable(props: Props) {
               {garment.image ? (
                 <img
                   className="size-16 object-cover rounded-md"
-                  src={`/api/garments/${garment.id}/thumbnail`}
+                  src={`/api/garments/${garment.id}/thumbnail?v=${garment.image}`}
                   alt=""
                 />
               ) : (

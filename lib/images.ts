@@ -19,7 +19,8 @@ async function uploadImage(image: File, prefix = uuid()) {
   if (image.size > MAX_SIZE)
     throw new Error("File too large. Maximum size is 10MB");
 
-  const safeName = image.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  // Timestamp prefix: a new upload always gets a new name, so image URLs change
+  const safeName = `${Date.now()}_${image.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
   const key = `${prefix}/${safeName}`;
 
   const buffer = await image.arrayBuffer();

@@ -6,14 +6,13 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { startTransition, useActionState } from "react";
 
 export default function Login() {
-  const [state, action, pending] = useActionState(loginAction, null);
+  const [, action, pending] = useActionState(loginAction, null);
 
   function onClick() {
     startTransition(() => action());

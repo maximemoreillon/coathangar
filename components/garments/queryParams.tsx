@@ -102,7 +102,6 @@ export default function GarmentsFilters(props: Props) {
     })();
   }, []);
 
-  // TODO: have this just for search
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (props.onUpdate) props.onUpdate(values);
     if (props.useSearchParams) {
@@ -134,17 +133,14 @@ export default function GarmentsFilters(props: Props) {
                 <ButtonGroup className="w-full">
                   <FormControl>
                     <Input placeholder="Grey jacket" {...field} />
-                    {/* <Button variant="outline">Search</Button> */}
                   </FormControl>
                   <Button
                     type="submit"
-                    // className="size-8"
                     variant="outline"
                   >
                     <Search />
                   </Button>
                 </ButtonGroup>
-                {/* <FormControl></FormControl> */}
                 <FormMessage />
               </FormItem>
             )}

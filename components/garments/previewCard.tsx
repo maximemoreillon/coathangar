@@ -44,7 +44,7 @@ export default function GarmentPreviewCard(props: Props) {
         {props.garment.image ? (
           <img
             className="w-full aspect-2/3 object-cover"
-            src={`/api/garments/${props.garment.id}/thumbnail?size=sm`}
+            src={`/api/garments/${props.garment.id}/thumbnail?size=sm&v=${props.garment.image}`}
             alt=""
             loading="lazy"
           />

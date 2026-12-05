@@ -28,6 +28,10 @@ export async function GET(req: NextRequest, { params }: Options) {
   }
 
   return new Response(Readable.toWeb(stream) as ReadableStream, {
-    headers: { "Cache-Control": "private, max-age=86400" },
+    headers: {
+      "Cache-Control": "private, max-age=86400",
+      "Content-Type": "image/png",
+      "X-Content-Type-Options": "nosniff",
+    },
   });
 }

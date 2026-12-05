@@ -126,8 +126,8 @@ export async function updateGarment(
 ) {
   const user_id = await getAuthenticatedUserId();
   await assertValidParent(values, user_id, id);
-  const { user_id: _uid, ...rest } = values;
-  const updateValues = { ...rest };
+  const updateValues = { ...values };
+  delete updateValues.user_id;
   for (const f of INHERITED_FIELDS) {
     if (updateValues[f] === "") updateValues[f] = null;
   }

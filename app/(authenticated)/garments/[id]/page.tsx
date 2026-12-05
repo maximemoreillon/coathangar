@@ -12,6 +12,7 @@ export default async function Garment({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (!Number.isInteger(Number(id))) notFound();
   const garment = await readGarment(Number(id));
   if (!garment) notFound();
 

@@ -6,7 +6,7 @@ import { LogOut } from "lucide-react";
 import { startTransition, useActionState } from "react";
 
 export default function LogoutButton() {
-  const [state, action, pending] = useActionState(logoutAction, null);
+  const [, action, pending] = useActionState(logoutAction, null);
 
   function onClick() {
     startTransition(() => action());
