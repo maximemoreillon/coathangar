@@ -3,19 +3,8 @@
 import { garmentsTable, outfitGarmentsTable, outfitsTable } from "@/db/schema";
 import { db } from "../db";
 import { eq, and, count } from "drizzle-orm";
-import { alias } from "drizzle-orm/pg-core";
 import { getAuthenticatedUserId } from "./auth";
-
-const parentTable = alias(garmentsTable, "parent");
-type Garment = typeof garmentsTable.$inferSelect;
-const INHERITED_FIELDS = ["type", "brand", "color", "description", "size"] as const;
-function resolveInheritance(garment: Garment, parent: Garment | null): Garment {
-  if (!garment.parent_id || !parent) return garment;
-  const overrides = Object.fromEntries(
-    INHERITED_FIELDS.filter((f) => parent[f] !== null && parent[f] !== "").map((f) => [f, parent[f]])
-  );
-  return { ...garment, ...overrides };
-}
+import { parentTable, resolveInheritance } from "./inheritance";
 
 export async function addGarmentToOutfit(
   properties: typeof outfitGarmentsTable.$inferInsert

@@ -3,23 +3,8 @@
 import { garmentsTable } from "@/db/schema";
 import { db } from "../db";
 import { eq, count, ilike, and, or, isNull, ne } from "drizzle-orm";
-import { alias } from "drizzle-orm/pg-core";
 import { getAuthenticatedUserId } from "./auth";
-
-// Fields a child garment inherits from its parent template
-const INHERITED_FIELDS = ["type", "brand", "color", "size"] as const;
-
-const parentTable = alias(garmentsTable, "parent");
-
-type Garment = typeof garmentsTable.$inferSelect;
-
-function resolveInheritance(garment: Garment, parent: Garment | null): Garment {
-  if (!garment.parent_id || !parent) return garment;
-  const overrides = Object.fromEntries(
-    INHERITED_FIELDS.filter((f) => parent[f] !== null && parent[f] !== "").map((f) => [f, parent[f]])
-  ) as Pick<Garment, (typeof INHERITED_FIELDS)[number]>;
-  return { ...garment, ...overrides };
-}
+import { INHERITED_FIELDS, parentTable, resolveInheritance } from "./inheritance";
 
 type ReadGarmentsParams = {
   limit?: string;
