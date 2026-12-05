@@ -32,10 +32,36 @@ type ReadGarmentsParams = {
   show_hidden?: string;
 };
 
+// Templates (generic garments) are top-level: they never have a parent.
+// An item's parent must be one of the user's own templates, and not the item itself.
+async function assertValidParent(
+  values: Pick<typeof garmentsTable.$inferInsert, "parent_id" | "is_generic">,
+  user_id: string,
+  self_id?: number
+) {
+  const { parent_id } = values;
+  if (parent_id == null) return;
+  if (values.is_generic) throw new Error("Generic garments cannot have a parent");
+
+  if (parent_id === self_id) throw new Error("A garment cannot be its own parent");
+  const [parent] = await db
+    .select({ id: garmentsTable.id })
+    .from(garmentsTable)
+    .where(
+      and(
+        eq(garmentsTable.id, parent_id),
+        eq(garmentsTable.user_id, user_id),
+        eq(garmentsTable.is_generic, true)
+      )
+    );
+  if (!parent) throw new Error("Generic garment not found");
+}
+
 export async function createGarment(
   properties: typeof garmentsTable.$inferInsert
 ) {
   const user_id = await getAuthenticatedUserId();
+  await assertValidParent(properties, user_id);
   const [newGarment] = await db
     .insert(garmentsTable)
     .values({ ...properties, user_id })
@@ -114,6 +140,7 @@ export async function updateGarment(
   values: typeof garmentsTable.$inferInsert
 ) {
   const user_id = await getAuthenticatedUserId();
+  await assertValidParent(values, user_id, id);
   const { user_id: _uid, ...rest } = values;
   const updateValues = { ...rest };
   for (const f of INHERITED_FIELDS) {
