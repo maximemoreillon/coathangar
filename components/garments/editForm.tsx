@@ -14,6 +14,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { garmentsTable } from "@/db/schema";
 import { toast } from "sonner";
 import { startTransition, useActionState, useEffect, useState } from "react";
@@ -36,8 +37,7 @@ import Link from "next/link";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  description: z.string(),
-  comment: z.string(),
+  notes: z.string(),
   quantity: z.coerce.number(),
   brand: z.string(),
   type: z.string(),
@@ -65,8 +65,7 @@ export default function GarmentEditForm(props: Props) {
       type: props.garment.type || "",
       color: props.garment.color || "",
       brand: props.garment.brand || "",
-      description: props.garment.description || "",
-      comment: props.garment.comment || "",
+      notes: props.garment.notes || "",
       size: props.garment.size || "",
       quantity: props.garment.quantity,
       parent_id: props.garment.parent_id ?? null,
@@ -330,20 +329,6 @@ export default function GarmentEditForm(props: Props) {
 
         <FormField
           control={form.control}
-          name="description"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Description</FormLabel>
-              <FormControl>
-                <Input placeholder="Slim fit" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
           name="size"
           render={({ field }) => (
             <FormItem>
@@ -358,12 +343,12 @@ export default function GarmentEditForm(props: Props) {
 
         <FormField
           control={form.control}
-          name="comment"
+          name="notes"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Comment</FormLabel>
+              <FormLabel>Notes</FormLabel>
               <FormControl>
-                <Input placeholder="Has inner pockets" {...field} />
+                <Textarea placeholder="Slim fit, has inner pockets" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

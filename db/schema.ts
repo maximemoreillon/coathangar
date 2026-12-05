@@ -11,11 +11,10 @@ import { type AnyPgColumn } from "drizzle-orm/pg-core";
 export const garmentsTable = pgTable("garments", {
   id: serial().primaryKey(),
   name: text().notNull().default("Unnnamed garment"),
-  description: text().default(""),
   image: text(),
   color: text(),
   brand: text(),
-  comment: text(),
+  notes: text(),
   type: text(),
   size: text(),
   quantity: integer().notNull().default(1),
