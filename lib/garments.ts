@@ -63,7 +63,7 @@ export async function readGarments(queryParams: ReadGarmentsParams) {
     col: Parameters<typeof isNull>[0],
     parentCol: Parameters<typeof eq>[0],
     val: string
-  ) => or(eq(col as Parameters<typeof eq>[0], val), and(isBlank(col), eq(parentCol, val)));
+  ) => or(eq(parentCol, val), and(isBlank(parentCol), eq(col as Parameters<typeof eq>[0], val)));
 
   const where = and(
     eq(garmentsTable.user_id, user_id),
